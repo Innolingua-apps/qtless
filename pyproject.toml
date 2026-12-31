@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qtless"
+# version: single-sourced from the literal __version__ in qtless/__init__.py (see [tool.setuptools.dynamic])
+dynamic = ["version"]
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Innolingua-apps" }]
+keywords = ["quantum", "simulator", "quantum-computing", "circuit", "gpu", "cupy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+description = "Quantum circuit simulator that picks the right method for your GPU, with a web app"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.urls]
+Homepage = "https://github.com/Innolingua-apps/qtless"
+Issues = "https://github.com/Innolingua-apps/qtless/issues"
+
+[project.optional-dependencies]
+# GPU: cuda12 / cuda13 install CuPy for that CUDA major version; gpu is cuda13 plus cuQuantum (python >= 3.11).
+# Pick one of them, never two CuPy builds together.
+cuda12 = ["cupy-cuda12x"]
+cuda13 = ["cupy-cuda13x"]
+gpu = ["cupy-cuda13x>=14", "cuquantum-python-cu13>=26.9; python_version >= '3.11'"]
+oracle = ["qiskit", "qiskit-aer>=0.17"]
+test = ["pytest"]
+dev = ["pytest", "ruff~=0.17.0"]  # what CI and scripts/check.sh run; ruff pinned so a new release cannot turn the lint red
+mcp = ["mcp>=2.3,<3"]
+ai = ["anthropic>=1.13"]
+ai-openai = ["openai>=3.29"]
+ai-bedrock = ["anthropic[bedrock]>=1.13"]  # Claude on Amazon Bedrock (boto3 for AWS profiles)
+
+[project.scripts]
+qtless-server = "qtless.server:main"
+qtless-doctor = "qtless.doctor:main"
+qtless-mcp = "qtless.mcp_server:main"
+
+[tool.setuptools]
+packages = ["qtless", "qtless.ai", "qtless.tools", "qtless.web_routes"]
+
+[tool.setuptools.dynamic]
+version = { attr = "qtless.__version__" }
+
+[tool.setuptools.package-data]
+qtless = ["web/*", "web/ide/*", "web/ide/cells/*", "web/shared/*", "web/tutorials/*", "web/tutorials/img/*", "web/vendor/*/*", "web/vendor/*/fonts/*", "web/vendor/README.md", "schemas/*", "recipes.md"]
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: needs CuPy and a GPU",
+    "oracle: needs qiskit-aer",
+    "slow: long-running",
+    "needs_mcp_script: needs the qtless-mcp console script installed",
+    "ai_live: calls a real model and spends money (run with QTLESS_AI_LIVE=1)",
+    "ai_local: needs a local Ollama model (run with QTLESS_AI_LOCAL=1)",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["qtless/web", "scripts/codemirror"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, isort, bugbear, pyupgrade and blind-except; the ignores are house style
+# (several short statements on one line, lambdas bound to names) or behaviour changes (zip strict, raise from).
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["E702", "E731", "E741", "B905", "B904"]  # E741: `l` is the left bond in MPS code
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811", "B023"]  # fixtures shadow the imported fixture name on purpose; closures in loops run at once
+"bench/*" = ["B023"]  # timing closures that run at once inside the loop
+"bench/experiments/gb10_stack.py" = ["F821"]  # arrays are deleted right after the timing closure runs

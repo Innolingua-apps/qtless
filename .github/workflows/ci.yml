@@ -1,0 +1,55 @@
+# Lint and the CPU test suite on every push and pull request. GPU and qiskit-aer tests skip
+# themselves (tests/conftest.py); the slow ones are left to scripts/check.sh --slow.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -e .[test,mcp,ai,ai-openai,ai-bedrock]
+      - run: python -m pytest -q -m "not slow" tests
+        env:
+          QTLESS_DEVICE: cpu
+
+  # a plain pip install (no uv, no checkout on the path) on each OS, then a first run
+  install:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .[ai,mcp]
+      - name: the memory budget is read from the OS, not assumed
+        run: python -c "from qtless.device import available_memory as m; b, s = m(); print(b / 2**30, 'GiB from', s); assert s != 'an assumed size'"
+      - run: qtless-doctor --max-qubits 20  # the default times up to 24 qubits: minutes on a CI runner
+      - run: python examples/quickstart.py

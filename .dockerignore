@@ -1,0 +1,9 @@
+.git
+.venv
+.worktrees
+.scratch
+.pytest_cache
+**/__pycache__
+*.egg-info
+bench
+docs

@@ -1,0 +1,4 @@
+# Development only. The pinned environment is uv.lock: uv sync --extra gpu --extra test --extra oracle
+# Without uv: pip install -r requirements.txt (same extras, unpinned; use the cuda12 extra on CUDA 12 hosts).
+# Users install with pip install qtless[extra]; see README.
+-e .[gpu,test,oracle]

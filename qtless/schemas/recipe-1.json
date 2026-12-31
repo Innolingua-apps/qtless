@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qtless.local/schemas/recipe-1.json",
+  "title": "qtless circuit recipe, language version 1",
+  "description": "A circuit family over a graph: init once, layer p times, final once. Angles are linear in at most one parameter; see qtless/recipes.md (the recipe_help tool). Linearity and placeholder rules are checked by qtless.recipe.validate, not by this schema.",
+  "type": "object",
+  "required": ["recipe", "layer"],
+  "additionalProperties": false,
+  "properties": {
+    "recipe": {"const": 1, "description": "Language version."},
+    "name": {"type": "string", "description": "A label; not part of the recipe's identity."},
+    "init": {"type": "array", "items": {"$ref": "#/$defs/step"}},
+    "layer": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}},
+    "final": {"type": "array", "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["gate", "on"],
+      "additionalProperties": false,
+      "properties": {
+        "gate": {"enum": ["cp", "crz", "cx", "cy", "cz", "h", "i", "iswap", "p", "rx", "rxx", "ry", "ryy", "rz", "rzz", "s", "sdg", "swap", "sx", "t", "tdg", "x", "y", "z"]},
+        "on": {"enum": ["nodes", "edges"]},
+        "angle": {"type": ["string", "number"], "description": "c*param + d with numbers, pi, w (edge steps) and the placeholders {l} {e} {v} in parameter names."}
+      }
+    }
+  }
+}

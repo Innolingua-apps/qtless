@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+.scratch/
+.worktrees/
+dist/
+build/
+node_modules/
+.coverage
+.env

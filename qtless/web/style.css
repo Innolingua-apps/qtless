@@ -1,0 +1,197 @@
+/* Solarized (ethanschoonover.com/solarized): dark by default, light with data-theme="light" (set by
+   shared/theme.js before first paint). Backgrounds are the Solarized base tones; text and accent
+   shades keep the Solarized hues, nudged in lightness so text reads at 4.5:1 or better. */
+:root {
+  --bg: #002b36;
+  --panel: #073642;
+  --ink: #b9c2c2;
+  --muted: #8f9fa1;
+  --line: #2b4f59;
+  --wire: #586e75;
+  --accent: #4ea3df;
+  --accent-ink: #002b36;
+  --accent-soft: #053749;
+  --gate: #073642;
+  --gate-1q: #9498d4;
+  --gate-2q: #2dada3;
+  --gate-p: #ec7d4e;
+  --exact: #90a600;
+  --exact-soft: #103830;
+  --approx: #c49500;
+  --approx-soft: #163630;
+  --error: #e97d7b;
+  --error-soft: #1a2c35;
+  --shadow: none;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* surfaces a theme may restyle (Midnight overrides these; Solarized keeps its look) */
+  --backdrop: var(--bg);
+  --chrome: var(--panel);
+  --chrome-rail: var(--bg);
+  --bar-open: var(--accent-soft);
+  --pop-bg: var(--panel);
+  --pop-blur: none;
+  --pop-border: var(--line);
+  --pop-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  --pop-pad: 4px 0;
+  --radius-pop: 6px;
+  --radius-modal: 8px;
+  --radius-item: 8px;  /* menu rows are buttons: style.css rounds buttons 8px */
+  --row-hl: var(--accent-soft);
+  --row-hl-ink: var(--ink);
+  --row-hl-keys: var(--muted);
+  --modal-shadow: 0 16px 48px rgb(0 0 0 / .3);
+  --radius-sheet: 0;
+  --row-hl-match: var(--accent);
+  --radius-pal: 0;
+  --pal-inset: 0;
+  --splitter: var(--bg);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eee8d5;
+  --panel: #fdf6e3;
+  --ink: #39484c;
+  --muted: #516369;
+  --line: #cecfc3;
+  --wire: #93a1a1;
+  --accent: #1b6498;
+  --accent-ink: #fdf6e3;
+  --accent-soft: #dadfd5;
+  --gate: #fdf6e3;
+  --gate-1q: #4f55b8;
+  --gate-2q: #1c6a64;
+  --gate-p: #a83e12;
+  --exact: #596600;
+  --exact-soft: #e4e0c0;
+  --approx: #785b00;
+  --approx-soft: #e8dec0;
+  --error: #b7211f;
+  --error-soft: #ecd6c4;
+  --shadow: 0 1px 2px rgba(0, 43, 54, .08), 0 2px 8px rgba(0, 43, 54, .05);
+  color-scheme: light;
+}
+/* Midnight: a navy-to-blue gradient behind tinted chrome, solid navy work panes, frosted-glass popups with a
+   solid blue highlight row (docs reference: the qtless menu mockup). Text reads at 4.5:1 or better, on glass too. */
+:root[data-theme="midnight"] {
+  --bg: #0b1229;
+  --panel: #111a38;
+  --ink: #e8ecf8;
+  --muted: #9aa6c6;
+  --line: #26315a;
+  --wire: #5d6a92;
+  --accent: #7c9cf2;
+  --accent-ink: #0b1229;
+  --accent-soft: #1a2a5c;
+  --gate: #111a38;
+  --gate-1q: #a3a8ec;
+  --gate-2q: #3fc2b6;
+  --gate-p: #f0a36b;
+  --exact: #7ed08a;
+  --exact-soft: #12302e;
+  --approx: #e6c25a;
+  --approx-soft: #2a2a2c;
+  --error: #f08c8a;
+  --error-soft: #331d2c;
+  --shadow: none;
+  --backdrop: radial-gradient(120% 140% at 0% 0%, #4a68b8 0%, #233f96 28%, #111f55 55%, #070b1c 85%) fixed;
+  --chrome: rgb(13 20 48 / .66);
+  --chrome-rail: rgb(13 20 48 / .66);
+  --bar-open: rgb(255 255 255 / .16);
+  --pop-bg: rgb(24 32 58 / .74);
+  --pop-blur: blur(18px) saturate(140%);
+  --pop-border: rgb(255 255 255 / .12);
+  --pop-shadow: 0 12px 32px rgb(0 0 0 / .45);
+  --pop-pad: 4px;
+  --radius-pop: 10px;
+  --radius-modal: 12px;
+  --radius-item: 7px;
+  --radius-sheet: 10px;
+  --row-hl: #3a63d8;
+  --row-hl-ink: #ffffff;
+  --row-hl-keys: #ffffff;
+  --row-hl-match: #ffffff;
+  --radius-pal: 7px;
+  --pal-inset: 6px;
+  --splitter: var(--chrome);
+  --modal-shadow: 0 20px 56px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+h3 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+
+.logo { width: 18px; height: 18px; border: 3.5px solid var(--accent); border-radius: 50%; position: relative; align-self: center; }
+.logo::after { content: ""; position: absolute; width: 8px; height: 3.5px; background: var(--accent); right: -8px; bottom: -4px;
+  transform: rotate(45deg); border-radius: 2px; }
+.tag { color: var(--muted); }
+.device { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); white-space: nowrap; }
+
+@media (max-width: 720px) { .top { padding: 12px 16px; } .tag { display: none; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.grow { flex: 1; min-width: 110px; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; }
+select { width: auto; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); width: 100%; font-weight: 600; padding: 10px; margin-top: 12px; }
+button.primary:disabled { opacity: .6; cursor: progress; }
+.error { background: var(--error-soft); color: var(--error); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; white-space: pre-wrap; }
+
+/* palette + diagram */
+.palette { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.palette button { font: 600 12px var(--mono); padding: 5px 8px; min-width: 38px; }
+.palette button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.palette .sep { width: 1px; background: var(--line); margin: 0 3px; }
+.qd .wire { stroke: var(--wire); stroke-width: 1.2; }
+.qd .qlabel { fill: var(--muted); font: 11px var(--mono); }
+.qd .hit { fill: transparent; cursor: crosshair; }
+.qd .hit:hover { fill: var(--accent-soft); opacity: .6; }
+.qd .hit.picked { fill: var(--accent-soft); opacity: 1; }
+.qd .box { fill: var(--gate); stroke-width: 1.5; }
+.qd .g1 { stroke: var(--gate-1q); }
+.qd .g2 { stroke: var(--gate-2q); }
+.qd .gp { stroke: var(--gate-p); }
+.qd .glabel { font: 600 11px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.qd .plabel { font: 9px var(--mono); fill: var(--muted); text-anchor: middle; pointer-events: none; }
+.qd .link { stroke-width: 1.5; }
+.qd .dot { stroke: none; }
+.slider { display: grid; grid-template-columns: 90px 1fr 60px; gap: 10px; align-items: center; font-size: 12.5px; }
+.slider input[type=range] { padding: 0; accent-color: var(--accent); }
+
+/* plan */
+.plan { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 14px; background: var(--bg); }
+.plan .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.method { font: 600 15px var(--mono); }
+.plan p { margin: 8px 0 6px; }
+
+/* results */
+.result { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.value { font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.right { text-align: right; }
+.chart text { fill: var(--muted); font: 10.5px var(--mono); }
+.chart .bar { fill: var(--accent); }
+.chart .axis { stroke: var(--line); }
+.chart .curve { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart .best { fill: var(--exact); }
+table.amps { width: 100%; border-collapse: collapse; font: 12px var(--mono); margin-top: 8px; }
+table.amps td, table.amps th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+table.amps th { color: var(--muted); font-weight: 500; }
+table.amps td:first-child, table.amps th:first-child { text-align: left; }
+.sweep { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.sweep select { flex: 1; min-width: 90px; }
+
+/* a picture in markdown (the tutorials' diagrams): always drawn in its light colours on a light
+   backdrop (the diagrams adapt to color-scheme, which would follow the OS, not this page's theme) */
+img.md-img { display: block; max-width: 100%; height: auto; margin: 10px 0; padding: 10px; background: #fdf6e3; color-scheme: light; border: 1px solid var(--line); border-radius: 6px; box-sizing: border-box; }

@@ -1,0 +1,8 @@
+{
+  "name": "qtless-bench",
+  "private": true,
+  "description": "Browser checks of the qtless IDE: `npm install`, `npx playwright-core install chromium`, then `./run_checks.sh`.",
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qtless IDE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%23268bd2' stroke-width='4'/%3E%3Cpath d='M20 20l8 8' stroke='%23268bd2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="ide/ide.css">
+<script src="vendor/katex/katex.min.js" defer></script>
+<script src="vendor/highlight/highlight.min.js" defer></script>
+<script src="ide/boot.js"></script>
+<script type="module" src="ide/main.js"></script>
+</head>
+<body class="ide">
+<div class="ide-shell" id="shell">
+  <nav class="menubar" id="menubar" aria-label="Menu">
+    <span class="ide-brand"><span class="logo" aria-hidden="true"></span>qtless</span>
+    <div class="menus" id="menus" role="menubar" aria-label="Menus"></div>
+    <span class="menubar-right"><span id="device" class="ide-pill" title="Device the planner budgets for">device</span></span>
+  </nav>
+
+  <div class="main" id="main">
+    <div class="rail" id="rail" role="tablist" aria-label="Side views">
+      <button type="button" class="rail-btn on" data-view="files" title="Explorer (Ctrl+B)" aria-label="Explorer"><svg data-icon="files"></svg></button>
+      <button type="button" class="rail-btn" data-view="runs" title="Runs" aria-label="Runs"><svg data-icon="flask-conical"></svg></button>
+      <button type="button" class="rail-btn" data-view="tutorials" title="Tutorials" aria-label="Tutorials"><svg data-icon="book-open"></svg></button>
+    </div>
+    <aside class="pane explorer" id="explorer" aria-label="Explorer">
+      <div class="pane-head"><button type="button" class="pane-toggle" data-run="view.explorer" title="Hide explorer (Ctrl+B)" aria-label="Hide explorer"><svg data-icon="panel-left-close"></svg></button><span id="explorer-title">Explorer</span></div>
+      <div class="pane-body" id="explorer-body"><p class="pane-empty">The workspace appears here.</p></div>
+      <div class="pane-body" id="tutorials-body" hidden aria-label="Tutorials"><p class="pane-empty">The tutorials appear here.</p></div>
+    </aside>
+    <div class="splitter" id="split-explorer" data-pane="explorer" role="separator" aria-orientation="vertical" aria-label="Resize explorer" tabindex="0"></div>
+    <section class="pane center" aria-label="Notebook">
+      <div class="tabrow">
+        <button type="button" class="pane-toggle show-explorer" data-run="view.explorer" title="Show explorer (Ctrl+B)" aria-label="Show explorer"><svg data-icon="panel-left-open"></svg></button>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Open notebooks"></div>
+        <button type="button" class="pane-toggle show-ai" data-run="view.ai" title="Show AI pane (Ctrl+Alt+B)" aria-label="Show AI pane"><svg data-icon="panel-right-open"></svg></button>
+      </div>
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Notebook">
+        <span class="tb-group" id="tb-main"></span>
+        <span class="tb-sep"></span>
+        <label class="tb-field">cell <select id="kind" name="kind" aria-label="Cell type"></select></label>
+        <label class="tb-field">method <select id="method" aria-label="Method"><option>auto</option></select></label>
+        <label class="tb-field">budget <select id="budget" aria-label="Device budget"><option value="">this device</option></select></label>
+        <span class="tb-grow"></span>
+        <span class="tb-group" id="tb-end"></span>
+      </div>
+      <div class="findbar" id="findbar" role="search" aria-label="Find and replace" hidden>
+        <input class="find-q" type="search" placeholder="Find" aria-label="Find" autocomplete="off" spellcheck="false">
+        <span class="find-count" aria-live="polite"></span>
+        <button type="button" class="find-btn" data-act="prev" title="Previous match (Shift+Enter)" aria-label="Previous match"><svg data-icon="chevron-up"></svg></button>
+        <button type="button" class="find-btn" data-act="next" title="Next match (Enter)" aria-label="Next match"><svg data-icon="chevron-down"></svg></button>
+        <label class="find-opt" title="Match case"><input type="checkbox" class="find-case" aria-label="Match case"><svg data-icon="case-sensitive"></svg></label>
+        <label class="find-opt" title="Regular expression"><input type="checkbox" class="find-re" aria-label="Regular expression"><svg data-icon="regex"></svg></label>
+        <input class="find-r" type="text" placeholder="Replace" aria-label="Replace with" autocomplete="off" spellcheck="false">
+        <button type="button" class="find-btn" data-act="replace" title="Replace this match (Enter in Replace)" aria-label="Replace"><svg data-icon="replace"></svg></button>
+        <button type="button" class="find-btn" data-act="replaceAll" title="Replace every match (one undo step)" aria-label="Replace all"><svg data-icon="replace-all"></svg></button>
+        <button type="button" class="find-btn" data-act="close" title="Close (Escape)" aria-label="Close find"><svg data-icon="x"></svg></button>
+      </div>
+      <div class="notebook" id="notebook" tabindex="-1"><p class="pane-empty">No notebook open.</p></div>
+    </section>
+    <div class="splitter" id="split-ai" data-pane="ai" role="separator" aria-orientation="vertical" aria-label="Resize AI pane" tabindex="0"></div>
+    <aside class="pane ai" id="ai" aria-label="AI">
+      <button type="button" class="pane-toggle ai-hide" data-run="view.ai" title="Hide AI pane (Ctrl+Alt+B)" aria-label="Hide AI pane"><svg data-icon="panel-right-close"></svg></button>
+      <div class="pane-body" id="ai-body"></div>
+    </aside>
+  </div>
+
+  <footer class="statusbar" id="statusbar">
+    <span class="slot" data-slot="left"></span>
+    <span class="slot" data-slot="middle"></span>
+    <span class="slot right" data-slot="right"></span>
+  </footer>
+</div>
+</body>
+</html>

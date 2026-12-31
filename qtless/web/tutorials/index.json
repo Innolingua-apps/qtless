@@ -1,0 +1,100 @@
+{
+ "chapters": [
+  {
+   "title": "Getting started",
+   "tutorials": [
+    {
+     "id": "first-run",
+     "title": "A first run",
+     "summary": "What qtless is, the IDE screen, and one Bell circuit run from a click to a labelled number",
+     "file": "01-first-run.ipynb"
+    }
+   ]
+  },
+  {
+   "title": "Quantum basics",
+   "tutorials": [
+    {
+     "id": "qubits-and-gates",
+     "title": "Qubits and gates",
+     "summary": "A qubit as two numbers, reading gives a random bit, gates that turn the numbers, and interference",
+     "file": "02-qubits-and-gates.ipynb"
+    },
+    {
+     "id": "entanglement-and-measuring",
+     "title": "Entanglement and measuring",
+     "summary": "Each bit random yet always agreeing, shots versus an exact average, and observables as questions",
+     "file": "03-entanglement-and-measuring.ipynb"
+    }
+   ]
+  },
+  {
+   "title": "Quantum programming",
+   "tutorials": [
+    {
+     "id": "knobs-sweeps-tuning",
+     "title": "Knobs, sweeps and tuning",
+     "summary": "A gate angle as a named knob with a slider, a sweep across it, and finding the best setting",
+     "file": "04-knobs-sweeps-tuning.ipynb"
+    },
+    {
+     "id": "maxcut-qaoa",
+     "title": "MaxCut with QAOA",
+     "summary": "Splitting a graph in two as a score to minimise, the standard QAOA circuit, and the best cut",
+     "file": "05-maxcut-qaoa.ipynb"
+    }
+   ]
+  },
+  {
+   "title": "Simulators",
+   "tutorials": [
+    {
+     "id": "trusting-a-number",
+     "title": "How far to trust a number",
+     "summary": "The same question answered exact, bounded, estimated and sampled, and what each label promises",
+     "file": "06-trusting-a-number.ipynb"
+    },
+    {
+     "id": "simulation-methods",
+     "title": "Simulation methods",
+     "summary": "State vector, stabilizer, light cone, MPS, tensor network and Pauli propagation, each on a circuit it suits",
+     "file": "07-simulation-methods.ipynb"
+    }
+   ]
+  },
+  {
+   "title": "Under the hood",
+   "tutorials": [
+    {
+     "id": "will-it-fit",
+     "title": "Will it fit? Circuits and the planner",
+     "summary": "What a circuit holds, how the planner picks a method before anything runs, and how much memory it may use",
+     "file": "08-will-it-fit.ipynb"
+    },
+    {
+     "id": "search-and-store",
+     "title": "Searching for better circuits, and what is kept",
+     "summary": "Recipes, suites and evaluations; the search loop by hand, by chat and on its own; the store that remembers every run",
+     "file": "09-search-and-store.ipynb"
+    }
+   ]
+  },
+  {
+   "title": "Behind the scenes",
+   "tutorials": [
+    {
+     "id": "ways-in",
+     "title": "Four ways in, and what is behind them",
+     "summary": "Python, the IDE, AI clients over MCP and the self-check; the nine parts in four layers; the 31 tools served three ways",
+     "file": "10-ways-in.ipynb"
+    },
+    {
+     "id": "ai-setup",
+     "title": "Setting up the AI: models, the key and the caps",
+     "summary": "Who uses a model and who pays; choosing models in ai.toml; where the key is kept; what a call costs and the daily and monthly caps",
+     "file": "11-ai-setup.ipynb"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+# qtless in a container with a memory limit. The planner reads the limit from the
+# cgroup and budgets the state vector inside it; on a unified-memory GPU (GB10) GPU
+# allocations are not charged to the cgroup, so the limit is a budget qtless keeps,
+# not one the kernel enforces.
+#   docker compose up -d                          # web app on 127.0.0.1:8000
+#   docker compose run --rm qtless qtless-doctor  # budget and limit under mem_limit
+#   docker compose up -d qtless-cpu              # no GPU: the Dockerfile.cpu image, same port and volume
+services:
+  qtless:
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
+        GIT_DIRTY: ${GIT_DIRTY:-}
+    image: qtless
+    gpus: all
+    mem_limit: 20g
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - qtless-data:/data
+  qtless-cpu:
+    profiles: [cpu]
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
+        GIT_DIRTY: ${GIT_DIRTY:-}
+    image: qtless-cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - qtless-data:/data
+volumes:
+  qtless-data:
