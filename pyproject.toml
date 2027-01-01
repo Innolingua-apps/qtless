@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,13 +7,13 @@ name = "qtless"
 # version: single-sourced from the literal __version__ in qtless/__init__.py (see [tool.setuptools.dynamic])
 dynamic = ["version"]
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE", "qtless/web/vendor/THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Innolingua-apps" }]
 keywords = ["quantum", "simulator", "quantum-computing", "circuit", "gpu", "cupy"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Physics",
 ]
@@ -24,6 +24,7 @@ dependencies = ["numpy>=1.26"]
 [project.urls]
 Homepage = "https://github.com/Innolingua-apps/qtless"
 Issues = "https://github.com/Innolingua-apps/qtless/issues"
+Changelog = "https://github.com/Innolingua-apps/qtless/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # GPU: cuda12 / cuda13 install CuPy for that CUDA major version; gpu is cuda13 plus cuQuantum (python >= 3.11).
@@ -51,7 +52,7 @@ packages = ["qtless", "qtless.ai", "qtless.tools", "qtless.web_routes"]
 version = { attr = "qtless.__version__" }
 
 [tool.setuptools.package-data]
-qtless = ["web/*", "web/ide/*", "web/ide/cells/*", "web/shared/*", "web/tutorials/*", "web/tutorials/img/*", "web/vendor/*/*", "web/vendor/*/fonts/*", "web/vendor/README.md", "schemas/*", "recipes.md"]
+qtless = ["web/*", "web/ide/*", "web/ide/cells/*", "web/shared/*", "web/tutorials/*", "web/tutorials/img/*", "web/vendor/*/*", "web/vendor/*/fonts/*", "web/vendor/*.md", "schemas/*", "recipes.md"]
 
 [tool.pytest.ini_options]
 markers = [

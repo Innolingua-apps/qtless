@@ -80,8 +80,8 @@ def test_the_readme_gives_the_install_paths():
     m = re.search(r"^## Install\n(.*?)(?=^## )", readme, re.M | re.S)
     assert m, "README has no Install section"
     s = m.group(1)
-    for needle in ('pip install "qtless[ai,mcp] @ git+https://github.com/Innolingua-apps/qtless"',
-                   'pip install "qtless @ git+https://github.com/Innolingua-apps/qtless"',
+    for needle in ('pip install "qtless[ai,mcp]"\n', "`pip install qtless`",
+                   'pip install "qtless[ai,mcp] @ git+https://github.com/Innolingua-apps/qtless"',
                    'pip install -e ".[ai,mcp,test]"', "qtless-server", "qtless-doctor",
                    "docker compose up -d qtless-cpu", "Windows", "macOS"):
         assert needle in s, needle

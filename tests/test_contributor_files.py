@@ -37,7 +37,7 @@ def test_contributing_covers_setup_tests_and_extending():
 
 def test_the_changelog_starts_at_the_current_version():
     first = re.search(r"^## \[(.+?)\]", _read("CHANGELOG.md"), re.M).group(1)
-    assert first == qtless.__version__ == "0.1.0"
+    assert first == qtless.__version__
 
 
 def test_security_says_how_to_report_and_what_is_exposed():

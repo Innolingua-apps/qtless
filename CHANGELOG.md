@@ -6,6 +6,17 @@ Each release lists what changed for people using qtless. The format follows
 the public surface (the names in `qtless.__all__`, `qtless.qasm`, `qtless.store.Store` and the
 console scripts).
 
+## [0.1.1] - 2027-01-01
+
+### Added
+
+- qtless is on PyPI: `pip install "qtless[ai,mcp]"`, or `pip install qtless` for the simulator alone.
+
+### Fixed
+
+- The installed package now carries the license notices of the web libraries it bundles
+  (`THIRD_PARTY_NOTICES.md`).
+
 ## [0.1.0] - 2026-12-31
 
 The first public release.

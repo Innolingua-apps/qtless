@@ -26,30 +26,30 @@ print(ql.simulate(c, "Z30", depolarizing=0.01))   # noise: Pauli propagation, wi
 Python 3.10 or newer on Linux, macOS or Windows; no GPU needed (the CPU runs every method).
 
 ```bash
-pip install "qtless[ai,mcp] @ git+https://github.com/Innolingua-apps/qtless"
+pip install "qtless[ai,mcp]"
 qtless-doctor          # what this machine can simulate: memory budget, CPU or GPU
 qtless-server          # the web app on http://127.0.0.1:8000
 ```
 
-From a checkout: `pip install -e ".[ai,mcp,test]"`, then `python -m pytest -q tests`. For the simulator
-alone (`import qtless`), leave the extras out:
-`pip install "qtless @ git+https://github.com/Innolingua-apps/qtless"`. `mcp` adds the MCP
-server (`qtless-mcp`) and `ai` the model providers; the in-app chat needs both `ai` and `mcp`.
+`pip install qtless` gives the simulator alone (`import qtless`). `mcp` adds the MCP server
+(`qtless-mcp`) and `ai` the model providers; the in-app chat needs both `ai` and `mcp`. The newest code:
+`pip install "qtless[ai,mcp] @ git+https://github.com/Innolingua-apps/qtless"`. From a checkout:
+`pip install -e ".[ai,mcp,test]"`, then `python -m pytest -q tests`.
 On an NVIDIA GPU add `cuda12`, `cuda13` or `gpu` (CUDA 13 with cuQuantum); see
-[docs/hardware.md](docs/hardware.md) for the pinned uv environment.
+[docs/hardware.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/hardware.md) for the pinned uv environment.
 
 In a container without a GPU: `docker compose up -d qtless-cpu` (or `docker build -f
-Dockerfile.cpu .`), the web app on 127.0.0.1:8000; see [docs/deploy.md](docs/deploy.md) for the GPU image.
+Dockerfile.cpu .`), the web app on 127.0.0.1:8000; see [docs/deploy.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/deploy.md) for the GPU image.
 
 ## First run
 
 `qtless-server` opens an IDE in the browser: notebooks of circuit, run, sweep and markdown cells,
 a live plan that says which method a circuit will use before you run it, and an AI pane.
 
-![The IDE running the MaxCut tutorial](docs/web-app.png)
+![The IDE running the MaxCut tutorial](https://raw.githubusercontent.com/Innolingua-apps/qtless/main/docs/web-app.png)
 
 Start with **Tutorials** in its left rail: eleven short notebooks, from a first circuit to QAOA
-and setting up the AI. It listens on this machine only; [docs/deploy.md](docs/deploy.md) covers the rest.
+and setting up the AI. It listens on this machine only; [docs/deploy.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/deploy.md) covers the rest.
 
 ## Why
 
@@ -96,7 +96,7 @@ Public surface: `qtless` as imported above (the names in `qtless.__all__`), `qtl
 (OpenQASM in and out), `qtless.store.Store` (the experiment store) and the console scripts
 `qtless-server`, `qtless-doctor` and `qtless-mcp`. `tools`, `server`, `chat`, `searchrun`, `ai`
 and `backends` are internal and may change between versions; `bench/` calibrates engine
-internals and imports them directly. Each engine is described in [docs/python.md](docs/python.md).
+internals and imports them directly. Each engine is described in [docs/python.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/python.md).
 
 In daily use on a GB10 (DGX Spark class). The suite has 1,300 tests and checks every engine against
 an independent brute-force simulator (and a density-matrix reference for noise); state vectors
@@ -116,7 +116,7 @@ s.add_note(r.run_id, "light cone of 15 qubits", author="me")
 print(s.runs(circuit=c))               # every run of this circuit
 ```
 
-[docs/python.md](docs/python.md) has the engines, bringing circuits in, and the whole store API.
+[docs/python.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/python.md) has the engines, bringing circuits in, and the whole store API.
 
 ## MCP server
 
@@ -135,8 +135,8 @@ Its tools, the same ones the in-app chat uses:
 - **Algorithm search (MaxCut)**: `recipe_help`, `recipe_validate`, `suite_create`, `suite_list`, `suite_get`, `candidate_add`, `evaluate`, `leaderboard`, `candidate_decide`, `search_start`, `search_status`, `search_stop`, `search_review`
 <!-- tools:end -->
 
-[docs/mcp.md](docs/mcp.md) has each tool, the error codes, jobs and the HTTP setup; the in-app
-chat, its providers (Anthropic, OpenAI-compatible, Bedrock) and caps are in [docs/ai.md](docs/ai.md).
+[docs/mcp.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/mcp.md) has each tool, the error codes, jobs and the HTTP setup; the in-app
+chat, its providers (Anthropic, OpenAI-compatible, Bedrock) and caps are in [docs/ai.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/ai.md).
 
 ## Development
 
@@ -161,10 +161,10 @@ model, no key); name checks to run a few. Logs and screenshots land under `OUT` 
 
 | Page | What it covers |
 |---|---|
-| [docs/deploy.md](docs/deploy.md) | Server options, the LAN and a tailnet, DNS rebinding, containers, systemd, environment variables |
-| [docs/ai.md](docs/ai.md) | The chat, `ai.toml`, providers and keys, Test, long chats, spend and caps |
-| [docs/mcp.md](docs/mcp.md) | Every MCP tool with its arguments, errors, jobs and the GPU queue, MCP over HTTP and its token |
-| [docs/python.md](docs/python.md) | Engines, circuits from QASM, Qiskit and families, the experiment store |
-| [docs/hardware.md](docs/hardware.md) | The memory budget, device profiles, `qtless-doctor`, GPU extras, the pinned uv environment, the GB10 |
+| [docs/deploy.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/deploy.md) | Server options, the LAN and a tailnet, DNS rebinding, containers, systemd, environment variables |
+| [docs/ai.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/ai.md) | The chat, `ai.toml`, providers and keys, Test, long chats, spend and caps |
+| [docs/mcp.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/mcp.md) | Every MCP tool with its arguments, errors, jobs and the GPU queue, MCP over HTTP and its token |
+| [docs/python.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/python.md) | Engines, circuits from QASM, Qiskit and families, the experiment store |
+| [docs/hardware.md](https://github.com/Innolingua-apps/qtless/blob/main/docs/hardware.md) | The memory budget, device profiles, `qtless-doctor`, GPU extras, the pinned uv environment, the GB10 |
 
-MIT licensed; see [LICENSE](LICENSE). To contribute, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+MIT licensed; see [LICENSE](https://github.com/Innolingua-apps/qtless/blob/main/LICENSE). To contribute, start with [CONTRIBUTING.md](https://github.com/Innolingua-apps/qtless/blob/main/CONTRIBUTING.md).

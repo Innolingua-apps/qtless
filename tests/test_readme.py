@@ -31,7 +31,7 @@ def test_stale_text_is_gone():
 
 
 def test_every_docs_link_resolves():
-    links = re.findall(r"\]\((docs/[^)#\s]+)", README)
+    links = re.findall(r"\]\(https://github\.com/Innolingua-apps/qtless/blob/main/(docs/[^)#\s]+)", README)
     assert {"docs/ai.md", "docs/deploy.md", "docs/hardware.md", "docs/mcp.md", "docs/python.md"} <= set(links)
     missing = [p for p in links if not (ROOT / p).exists()]
     assert not missing, missing

@@ -21,4 +21,4 @@ __all__ = [
     "StateVector", "Stabilizer", "MPS", "PauliPropagator", "is_clifford",
     "lightcone", "decompose_to_2q", "random_circuit",
 ]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
